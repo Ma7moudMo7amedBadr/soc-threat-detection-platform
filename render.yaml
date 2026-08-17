@@ -1,0 +1,37 @@
+# Render Blueprint - deploys both the API and the Dashboard as separate
+# free web services from this one repo.
+#
+# How to use:
+# 1. Push this repo to GitHub.
+# 2. On Render: New -> Blueprint -> connect this repo. Render reads this
+#    file automatically and creates both services.
+# 3. After the API service deploys, copy its public URL (looks like
+#    https://soc-threat-api.onrender.com) and set it as the API_URL
+#    environment variable on the dashboard service (Render usually does
+#    this automatically via the fromService reference below).
+#
+# Note: Render's free tier spins services down after 15 minutes of
+# inactivity; the first request after idling will be slow to wake up.
+
+services:
+  - type: web
+    name: soc-threat-api
+    env: docker
+    dockerfilePath: ./docker/Dockerfile.api
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./alerts.db
+
+  - type: web
+    name: soc-threat-dashboard
+    env: docker
+    dockerfilePath: ./docker/Dockerfile.dashboard
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: API_URL
+        sync: false  # set manually after the API service deploys, e.g.
+                      # https://soc-threat-api.onrender.com (see README)

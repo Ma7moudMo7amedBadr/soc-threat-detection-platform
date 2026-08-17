@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+data/raw/
+data/processed/*.csv
+data/processed/*.npy
+notebooks/
+*.db
+.ipynb_checkpoints/
+alerts.db
